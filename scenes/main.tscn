@@ -5,7 +5,12 @@
 [ext_resource type="Script" uid="uid://bbfni1666bwou" path="res://scenes/main.gd" id="1_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://dvc6ikifl5dtd" path="res://assets/caldera.png" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://deqfc3f1hhtcb" path="res://scenes/parallax_2d.gd" id="3_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://buv72cu2sgnef" path="res://assets/crugg.png" id="4_choun"]
+[ext_resource type="Texture2D" uid="uid://dq5g6pl2lvgib" path="res://assets/riddlesanddungeons.png" id="4_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://c1oqx1i5jvlkf" path="res://assets/vektor.PNG" id="5_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://ddm0h7urfif1p" path="res://assets/survivalgame.PNG" id="6_eb6dy"]
 [ext_resource type="Script" uid="uid://0df2q2hefx85" path="res://scenes/camera_2d.gd" id="6_tefeu"]
+[ext_resource type="Texture2D" uid="uid://cyuf5qasrqv7s" path="res://assets/pinkle.PNG" id="7_trceg"]
 
 [sub_resource type="Theme" id="Theme_mqbw3"]
 
@@ -43,11 +48,11 @@ text = "Click on a game's play icon to see details and play"
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1150161329]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 256
+theme_override_constants/separation = 200
 
 [node name="3dgames" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=152816186]
 layout_mode = 2
-theme_override_constants/separation = 64
+theme_override_constants/separation = 24
 
 [node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/3dgames" unique_id=772309206]
 layout_mode = 2
@@ -92,6 +97,29 @@ Created: Oct 2026
 layout_mode = 2
 text = "  ▶  "
 
+[node name="dungeon" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/3dgames" unique_id=1448888908]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/3dgames/dungeon" unique_id=1202305909]
+layout_mode = 2
+texture = ExtResource("4_ya4ey")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/3dgames/dungeon" unique_id=1738152094]
+layout_mode = 2
+text = "Riddles and Dungeons
+
+By Micah Bayley,
+Samantha Jones,
+and Willow P-Duff
+
+Created: Nov 2026
+"
+
+[node name="riddlesanddungeons_button" type="Button" parent="VBoxContainer/HBoxContainer/3dgames/dungeon" unique_id=995033510]
+layout_mode = 2
+text = "  ▶  "
+
 [node name="2dgames" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=745471660]
 layout_mode = 2
 theme_override_constants/separation = 64
@@ -112,7 +140,7 @@ size_flags_vertical = 3
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer/crugg" unique_id=2104913079]
 layout_mode = 2
-texture = ExtResource("2_sugp2")
+texture = ExtResource("4_choun")
 expand_mode = 2
 
 [node name="crugg_button" type="Button" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer/crugg" unique_id=1295308169]
@@ -125,7 +153,7 @@ size_flags_vertical = 3
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer/Vektor" unique_id=1301492707]
 layout_mode = 2
-texture = ExtResource("2_sugp2")
+texture = ExtResource("5_ya4ey")
 expand_mode = 2
 
 [node name="vektor_button" type="Button" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer/Vektor" unique_id=1087538060]
@@ -143,7 +171,7 @@ size_flags_vertical = 3
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer2/survivalgame" unique_id=1873754391]
 layout_mode = 2
-texture = ExtResource("2_sugp2")
+texture = ExtResource("6_eb6dy")
 expand_mode = 2
 
 [node name="survival_button" type="Button" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer2/survivalgame" unique_id=1000320186]
@@ -156,7 +184,7 @@ size_flags_vertical = 3
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer2/pinkle" unique_id=1989216431]
 layout_mode = 2
-texture = ExtResource("2_sugp2")
+texture = ExtResource("7_trceg")
 expand_mode = 2
 
 [node name="pinkle_button" type="Button" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer2/pinkle" unique_id=809271898]
@@ -183,6 +211,7 @@ script = ExtResource("6_tefeu")
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/3dgames/obstcourse/obst_button" to="." method="_on_obst_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/3dgames/caldera/caldera_button" to="." method="_on_caldera_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/3dgames/dungeon/riddlesanddungeons_button" to="." method="_on_riddlesanddungeons_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/2dgames/HBoxContainer/crugg/crugg_button" to="." method="_on_crugg_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/2dgames/HBoxContainer/Vektor/vektor_button" to="." method="_on_vektor_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/2dgames/HBoxContainer2/survivalgame/survival_button" to="." method="_on_survival_button_pressed"]
