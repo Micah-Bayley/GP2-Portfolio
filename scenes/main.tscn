@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bbfni1666bwou" path="res://scenes/main.gd" id="1_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://dvc6ikifl5dtd" path="res://assets/caldera.png" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://deqfc3f1hhtcb" path="res://scenes/parallax_2d.gd" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://0df2q2hefx85" path="res://scenes/camera_2d.gd" id="6_tefeu"]
 
 [sub_resource type="Theme" id="Theme_mqbw3"]
 
@@ -42,7 +43,7 @@ text = "Click on a game's play icon to see details and play"
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1150161329]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 512
+theme_override_constants/separation = 256
 
 [node name="3dgames" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=152816186]
 layout_mode = 2
@@ -93,11 +94,74 @@ text = "  ▶  "
 
 [node name="2dgames" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=745471660]
 layout_mode = 2
+theme_override_constants/separation = 64
 
 [node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/2dgames" unique_id=1333851448]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "2D Prototypes"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/2dgames" unique_id=1044771208]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="crugg" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer" unique_id=889299885]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer/crugg" unique_id=2104913079]
+layout_mode = 2
+texture = ExtResource("2_sugp2")
+expand_mode = 2
+
+[node name="crugg_button" type="Button" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer/crugg" unique_id=1295308169]
+layout_mode = 2
+text = "  ▶  "
+
+[node name="Vektor" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer" unique_id=839197273]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer/Vektor" unique_id=1301492707]
+layout_mode = 2
+texture = ExtResource("2_sugp2")
+expand_mode = 2
+
+[node name="vektor_button" type="Button" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer/Vektor" unique_id=1087538060]
+layout_mode = 2
+text = "  ▶  "
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/2dgames" unique_id=1542696860]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="survivalgame" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer2" unique_id=118842341]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer2/survivalgame" unique_id=1873754391]
+layout_mode = 2
+texture = ExtResource("2_sugp2")
+expand_mode = 2
+
+[node name="survival_button" type="Button" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer2/survivalgame" unique_id=1000320186]
+layout_mode = 2
+text = "  ▶  "
+
+[node name="pinkle" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer2" unique_id=773281384]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer2/pinkle" unique_id=1989216431]
+layout_mode = 2
+texture = ExtResource("2_sugp2")
+expand_mode = 2
+
+[node name="pinkle_button" type="Button" parent="VBoxContainer/HBoxContainer/2dgames/HBoxContainer2/pinkle" unique_id=809271898]
+layout_mode = 2
+text = "  ▶  "
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=539395829]
 z_index = -1
@@ -113,5 +177,13 @@ texture_filter = 1
 scale = Vector2(5, 5)
 texture = ExtResource("1_o5qli")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=358702719]
+position = Vector2(576, 324)
+script = ExtResource("6_tefeu")
+
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/3dgames/obstcourse/obst_button" to="." method="_on_obst_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/3dgames/caldera/caldera_button" to="." method="_on_caldera_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/2dgames/HBoxContainer/crugg/crugg_button" to="." method="_on_crugg_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/2dgames/HBoxContainer/Vektor/vektor_button" to="." method="_on_vektor_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/2dgames/HBoxContainer2/survivalgame/survival_button" to="." method="_on_survival_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/2dgames/HBoxContainer2/pinkle/pinkle_button" to="." method="_on_pinkle_button_pressed"]

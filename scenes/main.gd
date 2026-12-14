@@ -14,10 +14,30 @@ func _process(delta: float) -> void:
 
 
 func _on_obst_button_pressed() -> void:
-	GameDetails.update_selected_game("Obstacle Course","res://assets/obstcourceprev.png",obst_course_description,"res://executables/obst_course.exe")
+	GameDetails.update_selected_game("Obstacle Course","res://assets/obstcourceprev.png",obst_course_description,"res://executables/obst_course/obst_course.exe")
 	get_tree().change_scene_to_file("res://scenes/game_selection.tscn")
 
 
 func _on_caldera_button_pressed() -> void:
-	GameDetails.update_selected_game("Caldera","res://assets/caldera.png",caldera_description,"res://executables/caldera.exe")
+	GameDetails.update_selected_game("Caldera","res://assets/caldera.png",caldera_description,"res://executables/caldera/caldera.exe")
+	get_tree().change_scene_to_file("res://scenes/game_selection.tscn")
+
+
+func _on_crugg_button_pressed() -> void:
+	GameDetails.update_selected_game("Crugg","res://assets/caldera.png",caldera_description,"res://executables/crugg/crugg.exe")
+	get_tree().change_scene_to_file("res://scenes/game_selection.tscn")
+
+
+func _on_vektor_button_pressed() -> void:
+	GameDetails.update_selected_game("Vektor","res://assets/caldera.png",caldera_description,"res://executables/vektor/vektor.exe")
+	get_tree().change_scene_to_file("res://scenes/game_selection.tscn")
+
+
+func _on_pinkle_button_pressed() -> void:
+	GameDetails.update_selected_game("Pinkle","res://assets/caldera.png",caldera_description,"res://executables/pinkle/pinkle.exe")
+	get_tree().change_scene_to_file("res://scenes/game_selection.tscn")
+
+
+func _on_survival_button_pressed() -> void:
+	GameDetails.update_selected_game("Survival Game","res://assets/caldera.png",caldera_description,"res://executables/survival game/survivalgame.exe")
 	get_tree().change_scene_to_file("res://scenes/game_selection.tscn")
