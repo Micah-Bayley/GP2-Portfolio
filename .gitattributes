@@ -2,5 +2,9 @@
 * text=auto eol=lf
 executables/caldera.pck filter=lfs diff=lfs merge=lfs -text
 portfolio.zip filter=lfs diff=lfs merge=lfs -text
+portfolio/executables/caldera/caldera.exe filter=lfs diff=lfs merge=lfs -text
+portfolio/executables/obst_course/obst_course.exe filter=lfs diff=lfs merge=lfs -text
+portfolio/executables/riddlesanddungeons/riddlesanddungeons.exe filter=lfs diff=lfs merge=lfs -text
+executables/caldera/caldera.pck filter=lfs diff=lfs merge=lfs -text
 *.exe filter=lfs diff=lfs merge=lfs -text
 *.pck filter=lfs diff=lfs merge=lfs -text
